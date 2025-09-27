@@ -1,0 +1,59 @@
+270113-0319
+
+- First complete build
+
+270113-0402
+
+- Don't need to be in rotate mode to use S for snap-rotate
+- When finished making new geometry, it becomes the selection and mode changes to Edit mode
+- Changing edit mode no longer de-selects current item
+- Pressing P centres the game world display on the player
+- Window auto-scrolls at edges when dragging (eg. creating geometry)
+
+270113-0507
+
+- Fix typo in instructions
+- Fix bug where moving the player didn't use the scroll offset
+- Revert change in 270113-0402 (go to edit mode after making new geometry)
+
+270113-1700
+
+- Uses bitmaps for toolbars
+- Uses visual styles
+- Uses theme background colour for child windows
+- Uses theme font
+- Properties sub-window when editing geometry (incomplete)
+- Fix level loading crash when geometry was selected in previous file
+- Fix level loading crash when in create geometry mode (releasing left mouse button tried to create non-existent geometry)
+
+270113-2042
+
+- Use bitmaps for all toolbars
+- Re-factor window/control generation code
+- Geometry properties window works
+- Compilation warnings cleaned up
+- Switches to selection mode when loading a level
+- Moving platform parameters are displayed and saved
+
+280113-0706
+
+- Abstracted Windows helper code into separate source files
+- Cleaned up shared platform code
+- Added more code comments
+- Automatic versioning of saved level files
+
+280113-1556 (Part 9)
+
+- Loading a level centres the world view on the player
+- GetBoxText() fix, was returning wrong values (bad string conversion)
+- Show movement indicators in world view for movement-enabled geometry
+- Add 'Sine' as a possible animation function
+- Game code calculates world extents, scroll zone and re-locates level to world origin automatically
+
+3001313-1429 (Part 10)
+
+- (Game now allows level to be specified on the command-line)
+- Save dialog now automatically defaults to the name of the current file
+- Opening a file will give a warning if there unsaved changes to the current file
+- File no longer marked as changed when mouse drag ends unless there is a selected object
+- 'LevelDefinition' file format now used
