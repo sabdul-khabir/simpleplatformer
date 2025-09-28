@@ -72,4 +72,47 @@ struct GeometryDefinition {
    double moveCropLowerX, moveCropLowerY;
    double moveCropUpperX, moveCropUpperY;
    Animation::CycleType moveCycleTypeX, moveCycleTypeY;
+
+   // Create geometry from a geometry definition
+// The shape type, pos/width/height and all transform parameters and surface type must be filled in
+// Remaining members of GeometryDefinition are ignored
+   Geometry SharedTools::CreateGeometry(GeometryDefinition& obj)
+   {
+      Geometry g;
+
+      // Create geometry
+      if (obj.shape == GT_Rectangle)
+         g = renderer->MakeRectangleGeometry(obj.width, obj.height);
+
+      // Transform geometry
+      g.SetTransform(
+         g.Scale(obj.scaleX, obj.scaleY, obj.scalePoint)
+         * g.Skew(obj.skewAngleX, obj.skewAngleY, obj.skewPoint)
+         * g.Rotate(obj.rotAngle, obj.rotPoint)
+         * g.Move(obj.topLeftX, obj.topLeftY));
+
+      // Make sure tiles render aligned to geometry shape
+      g.SetAutoAdjustBrushTransform(true);
+
+      return g;
+   }
+};
+
+// Properties of each platform type
+struct Surface {
+
+   // The image to use as a tile
+   //ImageBrush tile;
+};
+
+
+// An individual platform or surface
+struct Platform {
+
+   // The geometry (shape) of the surface
+  // Geometry geom;
+
+   // The geometry description of the surface
+   // This is the stuff that's saved and encapsulates everything in Platform in numerical format
+   GeometryDefinition def;
 };

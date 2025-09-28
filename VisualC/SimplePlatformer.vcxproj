@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -136,16 +136,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\include\GeometryDefinition.h" />
-    <ClInclude Include="..\include\LevelEditor.h" />
     <ClInclude Include="..\include\main.h" />
-    <ClInclude Include="..\include\SharedPlatformCode.h" />
     <ClInclude Include="..\include\SimpleGeometry.h" />
+    <ClInclude Include="..\include\SimpleImage.h" />
+    <ClInclude Include="..\include\SimpleLevel.h" />
+    <ClInclude Include="..\include\SimpleLevelDefinition.h" />
+    <ClInclude Include="..\include\SimplePlatform.h" />
     <ClInclude Include="..\include\SimplePlatformer.h" />
+    <ClInclude Include="..\include\SimpleSurface.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\LevelEditor.cpp" />
     <ClCompile Include="..\src\main.cpp" />
-    <ClCompile Include="..\src\SharedPlatformCode.cpp" />
+    <ClCompile Include="..\src\SimplePlatform.cpp" />
     <ClCompile Include="..\src\SimplePlatformer.cpp" />
     <ClCompile Include="..\src\SurfaceTypes.cpp" />
   </ItemGroup>
