@@ -76,7 +76,8 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\extern\SDL\include;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>..\extern\SDL\include;..\extern\stb;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -93,7 +94,8 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\extern\SDL\include;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>..\extern\SDL\include;..\extern\stb;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -108,7 +110,8 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\extern\SDL\include;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>..\extern\SDL\include;..\extern\stb;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -125,7 +128,8 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\extern\SDL\include;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>..\extern\SDL\include;..\extern\stb;..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -135,17 +139,20 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\include\GeometryDefinition.h" />
-    <ClInclude Include="..\include\main.h" />
-    <ClInclude Include="..\include\SimpleGeometry.h" />
-    <ClInclude Include="..\include\SimpleImage.h" />
-    <ClInclude Include="..\include\SimpleLevel.h" />
-    <ClInclude Include="..\include\SimpleLevelDefinition.h" />
+    <ClInclude Include="..\include\Animation.h" />
+    <ClInclude Include="..\include\FixSwitches.h" />
+    <ClInclude Include="..\include\GameClock.h" />
+    <ClInclude Include="..\include\GameRenderer.h" />
+    <ClInclude Include="..\include\Geometry2D.h" />
+    <ClInclude Include="..\include\SimpleLevelFile.h" />
     <ClInclude Include="..\include\SimplePlatform.h" />
     <ClInclude Include="..\include\SimplePlatformer.h" />
     <ClInclude Include="..\include\SimpleSurface.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\src\Animation.cpp" />
+    <ClCompile Include="..\src\GameRenderer.cpp" />
+    <ClCompile Include="..\src\Geometry2D.cpp" />
     <ClCompile Include="..\src\main.cpp" />
     <ClCompile Include="..\src\SimplePlatform.cpp" />
     <ClCompile Include="..\src\SimplePlatformer.cpp" />

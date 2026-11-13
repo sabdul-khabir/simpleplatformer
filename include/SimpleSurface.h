@@ -1,63 +1,47 @@
+// SimpleSurface.h - per surface type physics and collision rules (Part 11)
 #pragma once
+
+#include "SimpleLevelFile.h"
+
 // Properties of each platform type
-struct Surface {
-
-	// Creation function
-	Surface() {}
-	Surface(Simple2D* r,
-		float accXf, float accXb, float decX, float accY, float decY,
-		float speedUp, float speedDown, float maxSpeedX, float maxSpeedY,
-		bool allowInside, bool allowFallThrough,
-		bool allowFromLeft, bool allowFromRight, bool allowFromAbove, bool allowFromBelow,
-		PCWSTR tileImage, D2D1_EXTEND_MODE xTile, D2D1_EXTEND_MODE yTile)
-
-		: accXf(accXf), accXb(accXb), decX(decX), accY(accY), decY(decY),
-		speedUp(speedUp), speedDown(speedDown), maxSpeedX(maxSpeedX), maxSpeedY(maxSpeedY),
-		allowInside(allowInside), allowFallThrough(allowFallThrough),
-		allowFromLeft(allowFromLeft), allowFromRight(allowFromRight), allowFromAbove(allowFromAbove), allowFromBelow(allowFromBelow)
-	{
-		tile = r->MakeBrush(r->MakeImage(tileImage), Custom, xTile, yTile);
-	}
-
-	// The image to use as a tile
-	ImageBrush tile;
-
+struct Surface
+{
 	// X-acceleration when accelerating in the current direction of movement
-	float accXf;
+	float accXf = 0;
 
 	// X-acceleration when accelerating away from the current direction of movement (turning around)
-	float accXb;
+	float accXb = 0;
 
 	// X-deceleration to be applied when player does not attempt to move left or right
-	float decX;
-
-	// Y-acceleration to be applied on platforms allowing up/down movement (eg. ladders)
-	// and player does not attempt to move up or down, or jump
-	float decY;
+	float decX = 0;
 
 	// Y-acceleration to be applied due to the force of gravity
-	float accY;
+	float accY = 0;
+
+	// Y-deceleration to be applied on platforms allowing up/down movement (eg. ladders)
+	// and player does not attempt to move up or down, or jump
+	float decY = 0;
 
 	// The absolute Y movement speed of the player on platforms allowing up/down movement (eg. ladders)
 	// when the player tries to move up or down
-	float speedUp;
-	float speedDown;
+	float speedUp = 0;
+	float speedDown = 0;
 
 	// The maximum allowed X and Y movement speeds
-	float maxSpeedX;
-	float maxSpeedY;
+	float maxSpeedX = 0;
+	float maxSpeedY = 0;
 
 	// For ladders and other objects you should be able to walk through,
 	// this flag disables collision resolution and allows the player to move
 	// around inside the object
-	bool allowInside;
+	bool allowInside = false;
 
 	// For platforms with allowInside set, this flag specifies whether
 	// you can enter the object by falling through the top surface
 	// (subject to its surface's physics rules)
 	// or whether the player should come to rest when landing on it
 	// (and may then move downards through it)
-	bool allowFallThrough;
+	bool allowFallThrough = false;
 
 	// These flags disable collision detection when the player is moving
 	// in a specific direction; note this is not the same as disabling
@@ -68,8 +52,20 @@ struct Surface {
 	// NOTE: Enabling one or more of these means the player can be inside
 	// the object, and must still be allowed to go in the opposite direction
 	// until he/she has passed through it completely.
-	bool allowFromLeft;
-	bool allowFromRight;
-	bool allowFromAbove;
-	bool allowFromBelow;
+	bool allowFromLeft = false;
+	bool allowFromRight = false;
+	bool allowFromAbove = false;
+	bool allowFromBelow = false;
+
+	// The image to use as a tile, and whether it repeats (wraps) or is clamped
+	// along each axis (D2D1_EXTEND_MODE_WRAP / _CLAMP in the original)
+	const char* tileImage = "";
+	bool tileWrapX = true;
+	bool tileWrapY = false;
 };
+
+// The surface definitions (SurfaceTypes.cpp), indexed by SurfaceType
+const Surface& GetSurface(SurfaceType type);
+
+// Shorthand used by the ported game code: surfaces[(int)type]
+extern const Surface surfaces[SurfaceTypes];
