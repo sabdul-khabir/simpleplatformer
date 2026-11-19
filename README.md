@@ -1,3 +1,4 @@
+
 # simpleplatformer
 Collision detection in a 2D platform game
 
@@ -6,7 +7,7 @@ This is an SDL3 port of [2D Platform Games Part 11: Collision Detection Edge Cas
 The original was built on Direct2D through Katy's Simple2D library. This port keeps the
 game's collision solver (`UpdateObjects()`) line for line, with its comments, and replaces
 only what it ran on: geometry, timing, input and drawing.
-
+<img width="642" height="512" alt="Capture-sdl3-simpleplatformer" src="https://github.com/user-attachments/assets/da3b7262-d228-4479-8777-6e63f63dde50" />
 ## Building
 
 1. Clone with submodules (SDL3 is built from `extern/SDL`):
