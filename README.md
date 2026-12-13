@@ -2,7 +2,7 @@
 # simpleplatformer
 Collision detection in a 2D platform game
 
-This is an SDL3 port of [2D Platform Games Part 11: Collision Detection Edge Cases for The Uninitiated](https://katyscode.wordpress.com/2013/02/19/2d-platform-games-part-11-collision-detection-edge-cases-for-the-uninitiated/) by Katy Coe. Some rendering and maths were provided by robot.
+This is an SDL3 port of [2D Platform Games Part 11: Collision Detection Edge Cases for The Uninitiated](https://katyscode.wordpress.com/2013/02/19/2d-platform-games-part-11-collision-detection-edge-cases-for-the-uninitiated/) by Katy Coe. Some rendering, documentation, and maths were provided by robot.
 
 The original was built on Direct2D through Katy's Simple2D library. This port keeps the
 game's collision solver (`UpdateObjects()`) line for line, with its comments, and replaces
